@@ -1,0 +1,27 @@
+import os
+
+TEXT = """Cool Blue — Kitchen Bleu (50 g spray, inspired-by)
+
+Need: 50 g spray bottle, kitchen scale (0.1 g), glass cup, paper strips, perfumer's alcohol (or 190-proof vodka).
+
+Base: sandalwood 2.4 g, cedarwood 2.0 g, incense 1.6 g.
+Heart: grapefruit 1.4 g, ginger 0.8 g.
+Top: lemon 1.2 g, mint 0.6 g.
+Oils total 10.0 g; alcohol 40 g.
+
+1. Weigh base oils into the cup, add alcohol, stir 1 minute. Woods need the head start.
+2. Add heart oils; stir. Add half the lemon and mint; stir again.
+3. Pour into the bottle. Rest 7 days in a dark cupboard, shaking once a day.
+4. Add the rest of the lemon and mint, shake, rest 7 more days. Smell on a strip before wearing.
+
+Patch test: dab a little on your inner arm, wait 24 hours, and stop if it itches. Keep away from flame and eyes."""
+
+
+def main():
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(TEXT + "\n")
+
+
+if __name__ == "__main__":
+    main()
