@@ -26,11 +26,18 @@ def check_gate(text):
     text.encode("utf-8")  # raises if not encodable as UTF-8
 
 
+def normalize(text):
+    """Trim trailing spaces per line and end with exactly one newline."""
+    lines = [line.rstrip() for line in text.strip().splitlines()]
+    return "\n".join(lines) + "\n"
+
+
 def main():
-    check_gate(TEXT)
+    entry = normalize(TEXT)
+    check_gate(entry.rstrip("\n"))
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(TEXT + "\n")
+        f.write(entry)
 
 
 if __name__ == "__main__":
